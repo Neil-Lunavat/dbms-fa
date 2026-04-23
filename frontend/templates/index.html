@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Exchange Simulator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header>
+    <h1>Stock Exchange Simulator</h1>
+    <div class="header-right">
+        <div class="refresh-note">
+            <span class="pulse"></span>
+            Live
+        </div>
+        <span id="clock">00:00:00</span>
+    </div>
+</header>
+
+<main>
+
+    <!-- ============================================
+         STOCK MARKET DASHBOARD
+         ============================================ -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Market</h2>
+            <div class="refresh-note">Refreshes every 2s</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Company</th>
+                        <th>Sector</th>
+                        <th class="num">Price</th>
+                        <th class="num">Change</th>
+                        <th class="num">Total Shares</th>
+                    </tr>
+                </thead>
+                <tbody id="stock-tbody">
+                    <tr class="empty-row"><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MIDDLE ROW: TRADE PANEL + PORTFOLIO
+         ============================================ -->
+    <div class="middle-row">
+
+        <!-- Trade Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Place Trade</h2>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Investor</label>
+                    <select id="investor-select">
+                        <option value="">— Select Investor —</option>
+                    </select>
+                </div>
+
+                <div class="balance-bar">
+                    <span class="balance-label">Account Balance</span>
+                    <span class="balance-value" id="balance-display">—</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Stock</label>
+                    <select id="stock-select">
+                        <option value="">— Select Stock —</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn buy active" data-type="BUY">BUY</button>
+                        <button class="toggle-btn sell" data-type="SELL">SELL</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity-input" min="1" step="1" placeholder="Number of shares">
+                </div>
+
+                <div class="cost-summary">
+                    <span class="cost-label">Price per share</span>
+                    <span class="cost-value" id="price-display">—</span>
+
+                    <span class="cost-label">Subtotal</span>
+                    <span class="cost-value" id="subtotal-display">—</span>
+
+                    <span class="cost-label">Commission</span>
+                    <span class="cost-value" id="commission-display">—</span>
+
+                    <span class="cost-label total">Total</span>
+                    <span class="cost-value total" id="total-display">—</span>
+                </div>
+
+                <button class="btn-execute" id="execute-btn">Execute Trade</button>
+
+                <div class="alert" id="trade-alert"></div>
+            </div>
+        </div>
+
+        <!-- Portfolio Viewer -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Portfolio</h2>
+                <div class="refresh-note">Refreshes every 5s</div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Investor</label>
+                    <select id="portfolio-investor-select">
+                        <option value="">— Select Investor —</option>
+                    </select>
+                </div>
+
+                <div class="portfolio-summary">
+                    <div class="summary-box">
+                        <div class="s-label">Current Value</div>
+                        <div class="s-value" id="pf-value">—</div>
+                    </div>
+                    <div class="summary-box">
+                        <div class="s-label">Invested</div>
+                        <div class="s-value" id="pf-invested">—</div>
+                    </div>
+                    <div class="summary-box">
+                        <div class="s-label">P&amp;L</div>
+                        <div class="s-value" id="pf-pl">—</div>
+                    </div>
+                    <div class="summary-box">
+                        <div class="s-label">P&amp;L %</div>
+                        <div class="s-value" id="pf-pl-pct">—</div>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Company</th>
+                                <th class="num">Qty</th>
+                                <th class="num">Avg Buy</th>
+                                <th class="num">Current</th>
+                                <th class="num">P&amp;L</th>
+                                <th class="num">P&amp;L %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolio-tbody">
+                            <tr class="empty-row"><td colspan="7">Select an investor above.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /middle-row -->
+
+    <!-- ============================================
+         TRADE HISTORY
+         ============================================ -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Trade History</h2>
+            <div class="refresh-note">Last 50 trades · Refreshes every 3s</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Investor</th>
+                        <th>Ticker</th>
+                        <th>Type</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Price</th>
+                        <th class="num">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="trades-tbody">
+                    <tr class="empty-row"><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
